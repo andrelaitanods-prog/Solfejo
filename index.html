@@ -475,53 +475,55 @@ const BOOK7=[
 // Aula 22 – Modulação diatônica (25ª aula do livro, p. 166–173). Escrita por NOTAS, não por graus:
 // @N = tom (índice em KEYS), @Nm = tom menor, ! = mantém a armadura anterior (modulação por acidentes ocorrentes);
 // nota = letra+oitava, # b n = acidente (sem sinal vale a armadura); e colcheia, s semicolcheia, t tercina, h mínima, d mínima pontuada,
-// p semínima pontuada, x colcheia pontuada, w semibreve, sem letra = semínima; r = pausa. Notas ligadas viraram uma só. c:'b' = clave de Fá.
+// p semínima pontuada, x colcheia pontuada, w semibreve, sem letra = semínima; r = pausa.
+// %C ou %3/4 = compasso; [ ] = barra de ligação (dentro dela, sem letra = colcheia); ~ = ligada à próxima (canta-se uma só);
+// ( ) = ligadura de expressão; ^ = fermata; |: :| = ritornelo (só no desenho). c:'b' = clave de Fá.
 const BOOK8=[
-["@0 C4 E4 G4p F4e | E4e C4e D4e E4e C4 G4 | @7 G4 B4 A4p C5e | B4e G4e F4e A4e G4 r | @3 G4 B4 A4 B4e C5e | B4 C5e D5e E5 G4 | @0 G4 C4 A4p F4e | E4e G4e D4e E4e C4 r",0,{n:'1'}],
-["@0 C4e F4e E4 A4 | B4e C5e A4 r | @4 A4e G4e F4 C5 | B4e G4e F4e D4e E4 | @9 E4 G4e A4e B4e D5e | C5 B4e G4e A4 | @5 A4e C5e B4e A4e G4e E4e | F4 B4 A4 | @0 A4 G4e E4e D4e B4e | C5 D4e E4e C4",0,{n:'2'}],
-["@2 D4e F4 A4e G4e E4 F4e | D4e F4e A4e B4e C5 r | @4 C5e B4 D5e E5e C5 A4e | G4e B4e C5e D4e E4 r | @7 E4e F4 G4 F4e A4e D4e | E4 F4e G4e F4 r | @2 F4e A4e B4e C5e D5 B4e G4e | F4e B4 A4e G4e C4e D4",2,{n:'3'}],
-["@11 B4e F4e re B4e G4e A4e | B4e D5e C5e A4e B4 | @4m re B4e C5#e D5#e E5e B4e | C5e B4e A4e G4e A4 | @5 re A4e C5e F4e G4e A4e | B4e F4e C5e F4e D5 | @2 D5e A4e re B4e A4e F4e | B4e G4e B3e C4e D4",11,{n:'4'}],
-["@1 D4s rs F4s A4s B4s rs G4s F4s | E4s rs C4s G4s F4e re | @10 F4s G4s rs A4s B4s C5s rs D5s | E5s C5s rs B4s A4e re | @2 rs A4s B4s C5s rs D5s B4s G4s | rs E4s A4s B4s A4e re | @0 A4s G4s B4s rs C5s C4s D4s rs | E4s G4s A4s G4s C5e re",1,{n:'5'}],
-["@4m G4e F4e | E4h G4e A4e | B4h F4e E4e | D4h G4e A4e | B4h G4e E4e | C4h F4e G4e | A4h G4e A4e | B4p D5e C5 | B4h C5e D5e | @9m E5h C5e A4e | G4#h F4#e G4#e | A4h E4e C4e | A3h D4e F4e | E4p F4#e G4# | A4 D5 C5 | B4d | A4h G4#e A4e | @4m B4h A4e F4e | D4#h C4#e D4#e | E4h C4e B3e | A3h C4e D4#e | E4h D4#e E4e | F4 A4 B4 | D4#h G4e F4e | E4h",4,{n:'6'}],
-["@4m E4e F4e G4e G4s A4s | B4e B4e A4e G4e | F4 E4 | @11m! B4e B4e B4e C5#e | D5e D5e E5e D5e | C5# B4 | E5 D5s C5#s B4e | D5e D5e C5#e B4e | A4 B4 | @4m! B4t B4t B4t E4 | B4e B4e A4e G4e | F4 E4",4,{n:'7'}],
-["@2 D4 A4 F4 D4 | C4 D4e E4e D4e E4e F4 | @2m! D4 A4 F4n D4 | C4e D4e E4 A3h | C4e D4e E4 D4e E4e F4n | E4e F4ne G4 @5m! F4ne G4e A4b | F4n C5n A4b F4n | E4ne D4be C4n F4nh | @1! F4n A4b F4n D4b | C4ne D4be E4b D4be E4be F4n | @13m! C4# G4# E4 C4# | B3#e C4#e D4#e E4e C4#h",2,{n:'8'}],
-["@5 F3 B3p G3e A3e re | F3x B3s A3x B3s B3 r | @3 B3 D4p E4e B3 | C4x B3s A3x G3s F3 r | @1 F3 A3p G3e A3e B3e | C4 D4e A3e F3 r | @5 F3 G3x A3s B3 D4p | C4e D3x E3s F3 r",5,{n:'9',c:'b'}],
-["@2 D3e E3e F3e G3e | A3 E3 | D3 r | @9! A3e B3e C4#e D4e | E4 B3 | A3 r | @7! A3 D4 | A3e B3e C4ne C4ne | B3 G3 | F3e G3e A3e A3e | @2! D3e E3e F3e G3e | A3 E3 | D3 r",2,{n:'10',c:'b'}],
-["@3 E3 F3 G3 | A3h G3e F3e | E3 F3h | E3h r | @10! B3 C4 D4 | E4h D4e C4e | B3 C4h | B3h r | @3! E4 E4e D4e E4 | B3d | B3 A3 G3 | F3h r | E3 F3 G3 | A3h G3e F3e | E3 F3h | E3h r",3,{n:'11',c:'b'}],
-["@5 A4p B4e G4e B4e | A4 B4e G4p | F4 G4e A4e C5e B4e | G4p A4 G4e | F4 E4e @7! D4e E4e F4#e | G4e A4e B4ne C5p | B4ne C5e D5e C5e A4e B4ne | G4p r re",5,{n:'12 · voz 1'}],
-["@5 F4 C4e G4 C4e | F4 C4e E4e D4e C4e | F4 E4e F4e C4e D4e | E4 D4e C4e D4e E4e | D4 C4e @7! B3ne A3e G3e | E4 D4e E4e F4ne F4#e | G4 D4e E4 F4#e | G4p r re",5,{n:'12 · voz 2'}],
-["@2 A4 D5e A4e G4e F4e E4e B4e | A4 F4 E4 C4 | D4 F4 @9! E4 F4e G4#e | A4e C5e B4e G4#e A4 r | E5 D5e C5e B4e A4e G4# | @2! A4 E4 F4 D4e C4e | B3e B4e G4e E4e C4p D4e | D4d r",2,{n:'13 · voz 1'}],
-["@2 F4 D4e F4e E4e D4e C4e B3e | C4 D4 A3h | D4h @9! C4 B3 | C4e E4e D4 C4 r | C5 B4e A4e E4p D4e | @2! C4h D4 r | B3 B3e G3e A3h | D4d r",2,{n:'13 · voz 2'}],
-["@5 F4 C4 A4 | G4p F4e E4 | F4e E4e @2m! D4 C4#e E4e | D4 r F4e D4e | C4#e E4e G4e B4e A4e G4e | F4e G4e A4 @5! D4 | E4e G4e B4e D5e C5e B4e | A4e B4e C5 A4e F4e | D4 B4e G4e E4e G4e | F4d",5,{n:'14 · voz 1'}],
-["@5 A3h C4 | B3h C4e B3e | A3 @2m! B3 A3 | D4 rh | A3 E4e D4e C4# | D4e E4e F4 r | @5! C4n G4e F4e E4 | F4e G4e A4 C4e A3e | B3 G3e B3e C4e B3e | A3d",5,{n:'14 · voz 2'}],
-["@10 D4p E4e F4 D5e B4e | G4e E4e F4e G4e F4 re D4e | C4 E4 @7! D4e F4#e A4e C5e | B4n D5e A4e B4ne G4e E4ne A4e | G4 F4# G4h",10,{n:'15 · voz 1'}],
-["@10 B3p C4e D4 F4e D4e | E4e G3e B3e E4e D4 re B3e | A3 C4 @7! D4 F4# | G4 F4# G4e B3ne C4 | B3n D4e C4e B3nh",10,{n:'15 · voz 2'}],
-["@2 A4 F4 E4 | D4h F4e A4e | D5p C5ne B4b | A4 r F4e A4e | G4 @10! C5ne B4be A4e G4e | F4ne A4e C5ne E5be D5 | C5n G4e B4be A4 | B4bd",2,{n:'16 · voz 1'}],
-["@2 F4 D4 A3 | D4h D4e F4e | F4h G4e D4e | F4 r D4e C4ne | B3b @10! A3e G3e C4ne B3be | A3 A4 B4b | E4b E4be G4e F4ne E4be | D4d",2,{n:'16 · voz 2'}],
-["@5m C4e F4e A4 G4 | F4p A4e C5 | D5p B4e G4e E4ne | F4 r G4 | @8 A4p B4e C5 | E5 D5 F4e B4e | E4e A4e C5 B4 | A4d",5,{n:'17 · voz 1'}],
-["@5m C4e A3e C4 B3 | A3h A4 | B4 B3e D4e B3e C4e | A3 C4e D4ne E4ne C4e | @8 F4e C4e F4e G4e A4 | C5 B4e F4e D4 | C4 E4 D4 | C4d",5,{n:'17 · voz 2'}],
-["@4 E4e E4e F4 | G4e E4p | E4 r | A4e A4e B4 | C5e A4p | B4 r | @4m! B4 E5e B4e | C5ne C5ne B4 | A4 A4e G4ne | B4e B4e E4 | @4! E4e E4e F4 | G4#e E4p | E4 r",4,{n:'18 · voz 1'}],
-["@4 E4 B3 | E4e G3p | G3 r | C4 E4 | A4e C4p | D4 r | @4m! E4e F4e G4n | A4 G4n | F4 F4e E4e | B3 E4e D4ne | @4! C4n A3 | B3e G3p | G3 r",4,{n:'18 · voz 2'}],
-["@5m C4 A3e G3e F3 C3 | D3e F3e E3e D3e C3 re F3e | E3n G3e B3e D4 C4e B3e | A3e G3e A3e B3e C4 re A3e | G3 @7! E3n F3#e A3ne C4e E4ne | D4n B3ne A3ne G3 D3n | E3n C4e A3ne F3#e D3ne E3ne F3#e | G3d r",5,{n:'19 · voz 1',c:'b'}],
-["@5m A3 F3e C3e A2h | B2e D3e C3e B2e A2 r | C3 E3ne G3e F3 E3n | F3e E3ne F3e G3e A3e G3e F3 | C3h @7! D3n A3ne G3e | F3# G3e D3ne B2nh | C3 A2n D3n C3 | B2nd r",5,{n:'19 · voz 2',c:'b'}],
-["@2m D4 E4e F4e G4 B4 | A4 C5# D5 re B4ne | @6m! C5#e A4e F4#e D4e C4# F4#e A4e | G4#e B4ne E4#e G4#e F4#h",2,{n:'20 · voz 1'}],
-["@2m D4 C4#e D4e B3 G3 | A3 A4e G4e F4 D4 | @6m! C4# A3e B3ne A3 D4e C4#e | B3ne G3#e C4#e B3ne A3h",2,{n:'20 · voz 2'}],
-["@9 C4 B3e E4e C4 A3 | F3 B3e G3e A3 E3 | @0! D3 F3ne G3ne A3 D4e C4ne | B3e A3e B3 C4nh",9,{n:'21 · voz 1',c:'b'}],
-["@9 A3 G3 A3 C3 | D3 B2e E3e C3h | @0! D3 D3e E3e F3n D3 | G3np F3ne E3h",9,{n:'21 · voz 2',c:'b'}],
-["@5 F3e C4e A3e G3x C3s E3s F3s | G3e D4s B3s G3s E3s F3s G3s A3e @9! D3e | E3e A3e C4#e E4 C4#e | D4s B3ns G3#s E3s F3#s G3#s A3p",5,{n:'22',c:'b'}],
-["@0m G3e A3e G3 E4e C4e | C4 B3np D4e | C4 B3e A3e E3e F3e | G3 r D3e F3e | E3 D3 @7! C3 | D3 G3e A3ne B3ne D4e | E4ne C4e A3n F3# | G3d",0,{n:'23 · voz 1',c:'b'}],
-["@0m E3e F3e E3 C3e E3e | G3p A3e G3e F3e | E3p F3e C3 | B2n r B2n | C3 G2 @7! C3 | B2np D3e G3e F3#e | E3n C3 D3e C3e | B2nd",0,{n:'23 · voz 2',c:'b'}],
-["@0m C5e E5e D5 C5 | D5 B4nh | G4h r | @3! G4e A4e B4b B4b | F4 G4 E4 | G4e A4e B4 B4 | F4 G4 @0m! E4 | E5h D5 | C5 E5e D5e C5 | B4n D5h | C5d",0,{n:'24 · soprano'}],
-["@0m E4e G4e G4 G4e E4e | G4d | D4h r | @3! E4e F4e G4e F4e G4 | F4 D4 E4 | E4h E4e G4e | F4 D4 @0m! E4 | G4h G4e F4e | E4d | G4h F4 | E4d",0,{n:'24 · contralto'}],
-["@0m G3e C4e B3n C4 | B3n D4p C4e | B3nh C4e D4e | @3! E4 D4 E4e B3be | B3 B3e A3e G3 | B3h B3 | B3 B3e A3e @0m! G3 | C4h B3n | C4 B3n C4 | D4 B3nh | C4d",0,{n:'24 · tenor',c:'b'}],
-["@0m C3 G3e F3e E3e C3e | G3h D3 | G3h A3ne B3ne | @3! C4 B3be A3be G3e E3e | D3 B2 E3 | E3e F3e G3 G3e E3e | D3 B2 @0m! E3e D3e | C3e D3e E3e F3e G3 | A3d | G3h G2 | C3d",0,{n:'24 · baixo',c:'b'}],
-["@7m D5h C5e D5e B4e A4e | G4p A4e B4e G4e A4e B4e | @10! C5p D5e E5e C5e D5e E5e | F5e B4e A4e G4e F4 B4 | @7m! G4 C5p B4e A4e G4e | F4#p G4e A4 G4e A4e | D5e B4e G4h F4#e G4e | C5p D5e F4#h | G4d r",7,{n:'25 · voz 1'}],
-["@7m rw | E4h D4e E4e C4e B3e | @10! A3p B3e C4e A3e B3e C4e | D4p E4e F4e D4e E4e F4e | @7m! G4e C4e B3e A3e G3 C4 | A3 D4p C4e B3e A3e | G3p A3e B3 A3e G3e | E4e D4e C4e B3e A3 D4e C4e | B3d r",7,{n:'25 · voz 2'}],
-["rw | rw | @10 F3h E3e F3e D3e C3e | B2p C3e D3e B2e C3e D3e | @7m! E3p F3e G3e E3ne F3#e G3e | A3e D3e C3e B2e A2 D3 | B2 E3p D3e C3e B2e | A2p B2e C3 B2e A2e | G2d r",10,{n:'25 · voz 3',c:'b'}],
-["@7 G4 G4 A4 | B4p C5e D5 | @2! D5 D5 C5# | D5h @7! B4 | C5h B4 | A4d | G4 F4h | G4d | @9m! A4 A4 B4 | C5h C5 | B4p A4e B4 | A4d | B4 B4 B4 | C5p D5e E5 | @4m! E5 D5# D5# | @7! E5h F5 | G5h B4 | C5h B4 | A4 A4 D5 | E5p D5e C5 | B4 A4h | G4d",7,{n:'26 · soprano'}],
-["@7 D4 E4 F4 | G4d | @2! G4 E4 E4 | F4h @7! G4 | E4h D4 | D4d | B3 D4h | D4d | @9m! D4 D4 D4 | C4h E4 | E4h E4e D4e | C4d | E4 G4# G4# | A4d | @4m! A4 F4 F4 | @7! G4h A4 | B4h G4 | G4h G4 | F4 F4 G4 | G4p F4e E4 | D4 D4h | D4d",7,{n:'26 · contralto'}],
-["@7 B3 B3 D4 | D4p C4e B3 | @2! B3 A3 A3 | A3h @7! G3 | G3h G3 | F3d | E3 A3h | B3d | @9m! F3 F3 G3# | A3h A3 | G3#p A3e G3# | A3d | G3# B3 E4 | E4p D4e C4 | @4m! C4 B3 B3 | @7! B3h D4 | D4h D4 | E4h D4 | D4 D4 D4 | C4p A3e G3 | G3 G3 F3 | B3d",7,{n:'26 · tenor',c:'b'}],
-["@7 G3 E3 D3 | G3p A3e B3 | @2! G3 A3 A2 | D3h @7! G3 | C3h G2 | D3d | E3 D3h | G2d | @9m! D3 D3 B2 | A2h C3 | E3h E3 | A2d | E3 E3 E3 | A3p B3e C4 | @4m! A3 B3 B3 | @7! E3h D3 | G3h G3 | C3h G2 | D3 D3 B2 | C3p D3e E3 | G3 D3h | G2d",7,{n:'26 · baixo',c:'b'}]];
+["%C @0 C4 E4 G4p F4e | [E4 C4] [D4 E4] C4 G4 | @7 G4 B4 A4p C5e | [B4 G4] [F4 A4] G4 r | @3 G4 B4 A4 [B4 C5] | B4 [C5 D5] E5 G4 | @0 G4 C4 A4p F4e | [E4 G4 D4 E4] C4 r",0,{n:'1'}],
+["%3/4 @0 [C4 F4] E4 A4 | [B4 C5] A4 r | @4 [A4 G4] F4 C5 | [B4 G4] [F4 D4] E4 | @9 E4 [G4 A4] [B4 D5] | C5 [B4 G4] A4 | @5 [A4 C5] [B4 A4] [G4 E4] | F4 B4 A4 | @0 A4 [G4 E4] [D4 B4] | C5 [D4 E4] C4",0,{n:'2'}],
+["%C @2 D4e F4 A4e G4e E4 F4e | [D4 F4 A4 B4] C5 r | @4 C5e B4 D5e E5e C5 A4e | [G4 B4 C5 D4] E4 r | @7 E4e F4 G4e~ [G4 F4 A4 D4] | E4 [F4 G4] F4 r | @2 [F4 A4 B4 C5] D5 [B4 G4] | F4e B4 A4e [G4 C4] D4",2,{n:'3'}],
+["%3/4 @11 [B4 F4] re [B4 G4 A4] | [B4 D5 C5 A4] B4 | @4m re [B4 C5# D5#] [E5 B4] | [C5 B4 A4 G4] A4 | @5 re A4e [C5 F4 G4 A4] | [B4 F4 C5 F4] D5 | @2 [D5 A4] re [B4 A4 F4] | [B4 G4 B3 C4] D4",11,{n:'4'}],
+["%2/4 @1 [D4s rs F4s A4s] [B4s rs G4s F4s] | [E4s rs C4s G4s] F4e re | @10 [F4s G4s rs A4s] [B4s C5s rs D5s] | [E5s C5s rs B4s] A4e re | @2 rs [A4s B4s C5s] rs [D5s B4s G4s] | rs [E4s A4s B4s] A4e re | @0 [A4s G4s B4s] rs [C5s C4s D4s] rs | [E4s G4s A4s G4s] C5e re",1,{n:'5'}],
+["%3/4 @4m ([G4 F4] | E4h) ([G4 A4] | B4h) ([F4 E4] | D4h) ([G4 A4] | B4h) ([G4 E4] | C4h) ([F4 G4] | A4h) ([G4 A4] | B4p D5e C5 | B4h) ([C5 D5] | @9m E5h) ([C5 A4] | G4#h) ([F4# G4#] | A4h) ([E4 C4] | A3h) ([D4 F4] | E4p F4#e G4# | A4 D5 C5 | B4d | A4h) ([G4# A4] | @4m B4h) ([A4 F4] | D4#h) ([C4# D4#] | E4h) ([C4 B3] | A3h) ([C4 D4#] | E4h) ([D4# E4] | F4 A4 B4 | D4#h) ([G4 F4] | E4h)",4,{n:'6'}],
+["%2/4 @4m [E4 F4] [G4 (G4s A4s]) | [B4 B4 A4 G4] | F4 E4^ | @11m! [B4 B4 B4 C5#] | [D5 D5 E5 D5] | C5# B4^ | E5 [D5s C5#s B4] | [D5 D5 C5# B4] | A4 B4^ | @4m! [B4t B4t B4t] E4 | [B4 B4 A4 G4] | F4 E4^",4,{n:'7'}],
+["%C @2 D4 A4 F4 D4 | C4 [D4 E4] [D4 E4] F4 | @2m! D4 A4 F4n D4 | [C4 D4] E4 A3h | [C4 D4] E4 [D4 E4] F4n | [E4 F4n] G4 @5m! [F4n G4] A4b | F4n C5n A4b F4n | [E4n D4b] C4n F4nh | @1! F4n A4b F4n D4b | [C4n D4b] E4b [D4b E4b] F4n | @13m! C4# G4# E4 C4# | [B3# C4 D4# E4] C4h",2,{n:'8'}],
+["%C @5 F3 B3~ [B3 G3] A3e re | [F3x B3s A3x C4s] B3 r | @3 B3 D4~ [D4 E4] B3 | [C4x B3s A3x G3s] F3 r | @1 F3 A3~ [A3 G3 A3 B3] | C4 [D4 A3] F3 r | @5 F3 [G3x A3s] B3 D4~ | [D4 C4] [D3x E3s] F3 r",5,{n:'9',c:'b'}],
+["%2/4 @2 [D3 E3 F3 G3] | A3 E3 | D3 r | @9! [A3 B3 C4 D4] | E4 B3 | A3 r | @7! A3 D4 | [A3 B3 C4n C4n] | B3 G3 | [F3 G3 A3 A3] | @2! [D3 E3 F3 G3] | A3 E3 | D3 r",2,{n:'10',c:'b'}],
+["%3/4 @3 E3 F3 G3 | A3h ([G3 F3]) | E3 F3h | E3h r | @10! B3 C4 D4 | E4h ([D4 C4]) | B3 C4h | B3h r | @3! E4 ([E4 D4]) E4 | B3d | B3 A3 G3 | F3h r | E3 F3 G3 | A3h ([G3 F3]) | E3 F3h | E3h r",3,{n:'11',c:'b'}],
+["%6/8 @5 A4p [B4 G4 B4] | A4 B4e G4p | F4 G4e [A4 C5 B4] | G4p A4 G4e | F4 E4e @7! [D4 E4 F4#] | [G4 A4 B4n] C5p | [B4n C5 D5] [C5 A4 B4n] | G4p r re",5,{n:'12 · voz 1'}],
+["%6/8 @5 F4 C4e G4 C4e | F4 C4e [E4 D4 C4] | F4 E4e [F4 C4 D4] | E4 D4e [C4 D4 E4] | D4 C4e @7! [B3n A3 G3] | E4 D4e [E4 F4n F4#] | G4 D4e E4 F4#e | G4p r re",5,{n:'12 · voz 2'}],
+["%C @2 A4 [D5 A4] [G4 F4 E4 B4] | A4 F4 E4 C4 | D4 F4 @9! E4 [F4 G4#] | [A4 C5 B4 G4#] A4 r | E5 [D5 C5] [B4 A4] G4# | @2! A4 E4 F4 [D4 C4] | [B3 B4 G4 E4] C4p D4e | D4d r",2,{n:'13 · voz 1'}],
+["%C @2 F4 [D4 F4] [E4 D4 C4 B3] | C4 D4 A3h | D4h @9! C4 B3 | [C4 E4] D4 C4 r | C5 [B4 A4] E4p D4e | @2! C4h D4 r | B3 [B3 G3] A3h | D4d r",2,{n:'13 · voz 2'}],
+["%3/4 @5 F4 C4 A4 | G4p F4e E4 | [F4 E4] @2m! D4 [C4# E4] | D4 r [F4 D4] | [C4# E4 G4 B4] [A4 G4] | [F4 G4] A4 @5! D4 | [E4 G4 B4 D5] [C5 B4] | [A4 B4] C5 [A4 F4] | D4 [B4 G4 E4 G4] | F4d",5,{n:'14 · voz 1'}],
+["%3/4 @5 A3h C4 | B3h [C4 B3] | A3 @2m! B3 A3 | D4 r r | A3 [E4 D4] C4# | [D4 E4] F4 r | @5! C4n [G4 F4] E4 | [F4 G4] A4 [C4 A3] | B3 [G3 B3 C4 B3] | A3d",5,{n:'14 · voz 2'}],
+["%C @10 D4p E4e F4 [D5 B4] | [G4 E4 F4 G4] F4 re D4e | C4 E4 @7! [D4 F4# A4 C5] | B4n [D5 A4] [B4n G4 E4n A4] | G4 F4# G4h",10,{n:'15 · voz 1'}],
+["%C @10 B3p C4e D4 [F4 D4] | [E4 G3 B3 E4] D4 re B3e | A3 C4 @7! D4 F4# | G4 F4# [G4 B3n] C4 | B3n [D4 C4] B3nh",10,{n:'15 · voz 2'}],
+["%3/4 @2 A4 F4 E4 | D4h [F4 A4] | D5p C5ne B4b | A4 r [F4 A4] | G4 @10! [C5n B4b] [A4 G4] | [F4n A4] [C5n E5b] D5 | C5n [G4 B4b] A4 | B4bd",2,{n:'16 · voz 1'}],
+["%3/4 @2 F4 D4 A3 | D4h [D4 F4] | F4h [G4 D4] | F4 r [D4 C4n] | B3b @10! [A3 G3] [C4n B3b] | A3 A4 B4b | E4b [E4b G4] [F4n E4b] | D4d",2,{n:'16 · voz 2'}],
+["%3/4 @5m [C4 F4] A4 G4 | F4p A4e C5 | D5p B4e [G4 E4n] | F4 r G4 | @8 A4p B4e C5 | E5 D5 [F4 B4] | [E4 A4] C5 B4 | A4d",5,{n:'17 · voz 1'}],
+["%3/4 @5m [C4 A3] C4 B3 | A3h A4 | B4 [B3 D4 B3 C4] | A3 [C4 D4n E4n C4] | @8 [F4 C4 F4 G4] A4 | C5 [B4 F4] D4 | C4 E4 D4 | C4d",5,{n:'17 · voz 2'}],
+["%2/4 @4 [E4 E4] F4 | G4e E4p | E4 r | [A4 A4] B4 | C5e A4p | B4 r |: @4m! B4 [E5 B4] | [C5n C5n] B4 | A4 [A4 G4n] | [B4 B4] E4 | @4! [E4 E4] F4 | G4#e E4p | E4 r :|",4,{n:'18 · voz 1'}],
+["%2/4 @4 E4 B3 | E4e G3p | G3 r | C4 E4 | A4e C4p | D4 r |: @4m! [E4 F4] G4n | A4 G4n | F4 [F4 E4] | B3 [E4 D4n] | @4! C4n A3 | B3e G3p | G3 r :|",4,{n:'18 · voz 2'}],
+["%C @5m C4 [A3 G3] F3 C3 | [D3 F3 E3 D3] C3 re F3e | E3n [G3 B3] D4 [C4 B3] | [A3 G3 A3 B3] C4 re A3e | G3 @7! E3n [F3# A3n C4 E4n] | D4n [B3n A3n] G3 D3n | E3n [C4 A3n] [F3# D3n E3n F3#] | G3d r",5,{n:'19 · voz 1',c:'b'}],
+["%C @5m A3 [F3 C3] A2h | [B2 D3 C3 B2] A2 r | C3 [E3n G3] F3 E3n | [F3 E3n F3 G3] [A3 G3] F3 | C3h @7! D3n [A3n G3] | F3# [G3 D3n] B2nh | C3 A2n D3n C3 | B2nd r",5,{n:'19 · voz 2',c:'b'}],
+["%C @2m D4 [E4 F4] G4 B4 | A4 C5# D5 re B4ne | @6m! [C5# A4 F4# D4] C4# [F4# A4] | [G4# B4n E4# G4#] F4#h",2,{n:'20 · voz 1'}],
+["%C @2m D4 [C4# D4] B3 G3 | A3 [A4 G4] F4 D4 | @6m! C4# [A3 B3n] A3 [D4 C4#] | [B3n G3# C4# B3n] A3h",2,{n:'20 · voz 2'}],
+["%C @9 C4 [B3 E4] C4 A3 | F3 [B3 G3] A3 E3 | @0! D3 [F3n G3n] A3 [D4 C4n] | [B3 A3] B3 C4nh",9,{n:'21 · voz 1',c:'b'}],
+["%C @9 A3 G3 A3 C3 | D3 [B2 E3] C3h | @0! D3 [D3 E3] F3n D3 | G3np F3ne E3h",9,{n:'21 · voz 2',c:'b'}],
+["%6/8 @5 [F3 C4 A3] [G3x C3s E3s F3s] | [G3 D4s B3s G3s E3s] [F3s G3s A3 @9! D3] | [E3 A3 C4#] E4 C4#e | [D4s B3ns G3#s E3s F3#s G3#s] A3p",5,{n:'22',c:'b'}],
+["%3/4 @0m [G3 A3] G3 [E4 C4] | C4 B3np D4e | C4 [B3 A3] [E3 F3] | G3 r [D3 F3] | E3 D3 @7! C3 | D3 [G3 A3n] [B3n D4] | [E4n C4] A3n F3# | G3d",0,{n:'23 · voz 1',c:'b'}],
+["%3/4 @0m [E3 F3] E3 [C3 E3] | G3p A3e [G3 F3] | E3p F3e C3 | B2n r B2n | C3 G2 @7! C3 | B2np D3e [G3 F3#] | E3n C3 [D3 C3] | B2nd",0,{n:'23 · voz 2',c:'b'}],
+["%3/4 @0m [C5 E5] D5 C5 | D5 B4nh | G4h r | @3! [G4 A4] B4b B4b | F4 G4 E4 | [G4 A4] B4 B4 | F4 G4 @0m! E4 | E5h D5 | C5 [E5 D5] C5 | B4n D5h | C5d",0,{n:'24 · soprano'}],
+["%3/4 @0m [E4 G4] G4 [G4 E4] | G4d | D4h r | @3! [E4 F4] [G4 F4] G4 | F4 D4 E4 | E4h [E4 G4] | F4 D4 @0m! E4 | G4h [G4 F4] | E4d | G4h F4 | E4d",0,{n:'24 · contralto'}],
+["%3/4 @0m [G3 C4] B3n C4 | B3n D4p C4e | B3nh [C4 D4] | @3! E4 D4 [E4 B3b] | B3 [B3 A3] G3 | B3h B3 | B3 [B3 A3] @0m! G3 | C4h B3n | C4 B3n C4 | D4 B3nh | C4d",0,{n:'24 · tenor',c:'b'}],
+["%3/4 @0m C3 [G3 F3 E3 C3] | G3h D3 | G3h [A3n B3n] | @3! C4 [B3b A3b G3 E3] | D3 B2 E3 | [E3 F3] G3 [G3 E3] | D3 B2 @0m! [E3 D3] | [C3 D3 E3 F3] G3 | A3d | G3h G2 | C3d",0,{n:'24 · baixo',c:'b'}],
+["%C @7m D5h [C5 D5 B4 A4] | G4p A4e [B4 G4 A4 B4] | @10! C5p D5e [E5 C5 D5 E5] | [F5 B4 A4 G4] F4 B4 | @7m! G4 C5~ [C5 B4 A4 G4] | F4#p G4e A4 [G4 A4] | [D5 B4] G4h [F4# G4] | C5p D5e F4#h | G4d r",7,{n:'25 · voz 1'}],
+["%C @7m rw | E4h [D4 E4 C4 B3] | @10! A3p B3e [C4 A3 B3 C4] | D4p E4e [F4 D4 E4 F4] | @7m! [G4 C4 B3 A3] G3 C4 | A3 D4~ [D4 C4 B3 A3] | G3p A3e B3 [A3 G3] | [E4 D4 C4 B3] A3 [D4 C4] | B3d r",7,{n:'25 · voz 2'}],
+["%C rw | rw | @10 F3h [E3 F3 D3 C3] | B2p C3e [D3 B2 C3 D3] | @7m! E3p F3e [G3 E3n F3# G3] | [A3 D3 C3 B2] A2 D3 | B2 E3~ [E3 D3 C3 B2] | A2p B2e C3 [B2 A2] | G2d r",10,{n:'25 · voz 3',c:'b'}],
+["%3/4 @7 G4 G4 A4 | B4p C5e D5 | @2! D5 D5 C5# | D5h^ @7! B4 | C5h B4 | A4d | G4 F4h | G4d | @9m! A4 A4 B4 | C5h C5 | B4p A4e B4 | A4d^ | B4 B4 B4 | C5p D5e E5 | @4m! E5 D5# D5# | @7! E5h F5 | G5h B4 | C5h B4 | A4 A4^ D5 | E5p D5e C5 | B4 A4h | G4d^",7,{n:'26 · soprano'}],
+["%3/4 @7 D4 E4 F4 | G4d | @2! G4 E4 E4 | F4h^ @7! G4 | E4h D4 | D4d | B3 D4h | D4d | @9m! D4 D4 D4 | C4h E4 | E4h [E4 D4] | C4d^ | E4 G4# G4# | A4d | @4m! A4 F4 F4 | @7! G4h A4 | B4h G4 | G4h G4 | F4 F4^ G4 | G4p F4e E4 | D4 D4h | D4d^",7,{n:'26 · contralto'}],
+["%3/4 @7 B3 B3 D4 | D4p C4e B3 | @2! B3 A3 A3 | A3h^ @7! G3 | G3h G3 | F3d | E3 A3h | B3d | @9m! F3 F3 G3# | A3h A3 | G3#p A3e G3# | A3d^ | G3# B3 E4 | E4p D4e C4 | @4m! C4 B3 B3 | @7! B3h D4 | D4h D4 | E4h D4 | D4 D4^ D4 | C4p A3e G3 | G3 G3 F3 | B3d^",7,{n:'26 · tenor',c:'b'}],
+["%3/4 @7 G3 E3 D3 | G3p A3e B3 | @2! G3 A3 A2 | D3h^ @7! G3 | C3h G2 | D3d | E3 D3h | G2d | @9m! D3 D3 B2 | A2h C3 | E3h E3 | A2d^ | E3 E3 E3 | A3p B3e C4 | @4m! A3 B3 B3 | @7! E3h D3 | G3h G3 | C3h G2 | D3 D3^ B2 | C3p D3e E3 | G3 D3h | G2d^",7,{n:'26 · baixo',c:'b'}]];
 const BKS=j=>{const b=MODS[j==null?mi:j].book;return b===2?BOOK2:b===3?BOOK3:b===4?BOOK4:b===5?BOOK5:b===6?BOOK6:b===7?BOOK7:b===8?BOOK8:BOOK};
 const W1=[['Aula 1 – Escala Maior – 1º, 3º e 5º grau','1 3 5 1^ | 1^ 5 3 1'],['Aula 2 – 3º agudo e 5º grave','1 3 5 1^ 3^ 1^ 5 3 1 5_ 1']];
 const WSENS=[['Aula 4 – 7º grau (Sensível)','1 3 5 1^ 7 1^ 5 3 1 7_ 1']];
@@ -618,15 +620,21 @@ function targetFreq(it){
   return f2m(tonicMidi(it)+shK(it))*JI[((s%12)+12)%12]*Math.pow(2,o+it.oct);
 }
 const sigOf=(k,m)=>{const K0=KEYS[k],ts=NAT[K0[1]]+K0[2],a=Array(7).fill(0),s=m?SC['menor primitiva']:MAJ;for(let j=0;j<7;j++){const L=(K0[1]+j)%7;let x=(((ts+s[j]-NAT[L])%12)+12)%12;if(x>6)x-=12;a[L]=x}return a};
-const DUR={e:8,s:16,t:6,h:2,d:3,p:5,x:7,w:1,'':4};
+const DUR={e:8,s:16,t:6,h:2,d:3,p:5,x:7,w:1,'':4},bt=it=>it.bt||BEATS[it.du];
+/* Lê uma linha do BOOK8: its = notas cantadas; ms = compassos desenhados (nota ligada vira uma só em its e duas figuras em ms) */
 function parseK(str){
-  const its=[],bs=[];let k=0,m=false,sg=null,chg=false,rs=[],pend=[];
-  str.trim().split(/\s+/).forEach(x=>{let q;
-    if(x==='|'){if(rs.length){if(its.length)its[its.length-1].post=rs;else pend=pend.concat(rs);rs=[]}if(its.length)bs.push(its.length);return}
-    if(q=/^@(\d+)(m?)(!?)$/.exec(x)){k=+q[1];m=!!q[2];if(!q[3]||!sg)sg=sigOf(k,m);chg=true;return}
-    if(q=/^r([a-z]?)$/.exec(x)){rs.push(DUR[q[1]]);return}
-    q=/^([A-G])(\d)([#bn]?)([a-z]?)$/.exec(x);
-    const L='CDEFGAB'.indexOf(q[1]),ix=+q[2]*7+L,it={k,sc:m?'menor primitiva':'Maior',sg,bang:false,du:DUR[q[4]]};
+  const its=[],bs=[],ms=[];let k=0,m=false,sg=null,chg=false,rs=[],pend=[],M=null,g=null,gid=0,tie=false,ar=false;
+  const T=str.trim().split(/\s+/),met=T.shift().slice(1),open=()=>{M={el:[],sg};ms.push(M)};open();
+  T.forEach(x=>{let q;
+    if(x==='|'||x==='|:'||x===':|'){if(x===':|'){M.rep2=1;return}if(rs.length){if(its.length)its[its.length-1].post=(its[its.length-1].post||[]).concat(rs);else pend=pend.concat(rs);rs=[]}if(its.length)bs.push(its.length);open();if(x==='|:')M.rep1=1;return}
+    if(q=/^@(\d+)(m?)(!?)$/.exec(x)){k=+q[1];m=!!q[2];if(!q[3]||!sg){sg=sigOf(k,m);if(!M.el.length)M.sg=sg}chg=true;return}
+    const fl=c=>x.includes(c);if(fl('['))g=++gid;
+    const t=x.replace(/[\[\]()~^]/g,'');q=/^(?:([A-G])(\d)([#bn]?)|r)([a-z]?)$/.exec(t);const du=q[4]?DUR[q[4]]:g?8:4;
+    if(!q[1]){rs.push(du);M.el.push({r:du});ar=true;if(fl(']'))g=null;return}
+    const e={du,i:its.length,g,ti:fl('~'),s1:fl('('),s2:fl(')'),fm:fl('^'),xa:!!q[3],ar};ar=false;M.el.push(e);if(fl(']'))g=null;
+    if(tie){e.i--;e.cont=true;its[e.i].bt+=BEATS[du];tie=e.ti;return}
+    tie=e.ti;
+    const L='CDEFGAB'.indexOf(q[1]),ix=+q[2]*7+L,it={k,sc:m?'menor primitiva':'Maior',sg,bang:false,du,bt:BEATS[du]};
     const real=natM(ix)+(q[3]?{'#':1,b:-1,n:0}[q[3]]:sg[L]),st=ix-tIdx(it);
     it.d=((st%7)+7)%7+1;it.oct=Math.floor(st/7);it.acc=real-(KEYS[k][3]+12*it.oct+SC[it.sc][it.d-1]);
     if(pend.length||rs.length){it.pre=pend.concat(rs);pend=[];rs=[]}
@@ -636,9 +644,10 @@ function parseK(str){
         it.eq=(od>=0?od+1:(o7+1)+(oa>0?'♯':'♭'))+'='+label(it)}
       chg=false}
     its.push(it)});
-  if(rs.length&&its.length)its[its.length-1].post=rs;
-  return{its,bs:bs.filter(b=>b<its.length)}}
-function toks2items(str){if(str.trim()[0]==='@'||/^r/.test(str.trim()))return parseK(str);const its=[],bs=[];str.trim().split(/\s+/).forEach(x=>{if(x==='|')bs.push(its.length);else its.push(parse(x))});return{its,bs}}
+  if(rs.length&&its.length)its[its.length-1].post=(its[its.length-1].post||[]).concat(rs);
+  ms.forEach((v,j)=>{if(!v.sg)v.sg=ms.find((w,q)=>q>j&&w.sg).sg});
+  its.ms=ms;its.met=met;return{its,bs:bs.filter(b=>b<its.length)}}
+function toks2items(str){if(str[0]==='%')return parseK(str);const its=[],bs=[];str.trim().split(/\s+/).forEach(x=>{if(x==='|')bs.push(its.length);else its.push(parse(x))});return{its,bs}}
 const tk=s=>{const d=((s%7)+7)%7+1,o=Math.floor(s/7);return d+(o>0?'^':o<0?'_':'')};
 
 /* ---------- Geração de exercícios ---------- */
@@ -719,6 +728,7 @@ const CLEFG=oy=>`<g transform="translate(0,${oy})"><path d="M19 110C19 118 30 11
 const LEGEND=W=>{const R=[['terça maior ascendente','DÓ – MI','↗','var(--ok)'],['terça maior descendente','MI – DÓ','↘','var(--ok)'],['terça menor ascendente','MI – SOL','↗','var(--acc)'],['terça menor descendente','SOL – MI','↘','var(--acc)']],fs=Math.max(11,Math.min(14,W/32));
   let g=`<rect x="10" y="6" width="${W-20}" height="82" rx="12" fill="var(--card)" stroke="var(--bd)" stroke-width="2"/>`;
   R.forEach((r,i)=>{g+=`<text x="26" y="${28+i*19}" font-size="${fs}" font-weight="800" fill="var(--fg)"><tspan fill="${r[3]}" font-size="${fs+3}">${r[2]}</tspan> ${r[0]} = <tspan font-weight="900" fill="${r[3]}">${r[1]}</tspan></text>`});return g};
+const GDEFS='<defs><path id="gQ" d="M7.82 -3.32A8.5 5.7 -23 1 0 -7.82 3.32A8.5 5.7 -23 1 0 7.82 -3.32Z"/><path id="gH" fill-rule="evenodd" d="M7.82 -3.32A8.5 5.7 -23 1 0 -7.82 3.32A8.5 5.7 -23 1 0 7.82 -3.32ZM3.92 -4.67A6.1 1.8 -50 1 0 -3.92 4.67A6.1 1.8 -50 1 0 3.92 -4.67Z"/><path id="gW" fill-rule="evenodd" d="M10.60 0.00A10.6 6.2 0 1 0 -10.60 -0.00A10.6 6.2 0 1 0 10.60 0.00ZM2.49 -4.68A5.3 3.1 -62 1 0 -2.49 4.68A5.3 3.1 -62 1 0 2.49 -4.68Z"/><path id="gS" d="M-3.9 -14.6L-2.5 -15.2V16.2L-3.9 16.8Z M2.5 -16.8L3.9 -16.2V15.2L2.5 15.8Z M-6.8 -2.4L6.8 -6.4V-2.4L-6.8 1.6Z M-6.8 5.6L6.8 1.6V5.6L-6.8 9.6Z"/><path id="gF" fill-rule="evenodd" d="M-3.4 -21H-1.9V-3.4C-.1 -5.4 2.7 -5.8 4.7 -4.3C7.1 -2.4 6.9 1.4 4.1 4.5C2.3 6.5 -.2 8.3 -3.4 10.2Z M-1.9 6.8C.1 5.6 3.5 3.2 4 .7C4.3 -1.3 2.5 -2.6 .8 -2.2C-.6 -1.9 -1.9 -.4 -1.9 1.2Z"/><path id="gN" fill-rule="evenodd" d="M-3.6 -16.2H-2.2V-5.4L3.6 -7V16.2H2.2V5.2L-3.6 6.8Z M-2.2 -2.4L2.2 -3.6V1.6L-2.2 2.8Z"/></defs>';
 /* pausas (du = figura): semibreve, mínima, semínima, colcheia, semicolcheia */
 const REST=(x,oy,du)=>{const L='var(--line)';
   if(du===1||du===2||du===3)return `<rect x="${x-7}" y="${du===1?oy+62:oy+68}" width="14" height="6" fill="${L}"/>`;
@@ -726,33 +736,97 @@ const REST=(x,oy,du)=>{const L='var(--line)';
   let g=`<path d="M${x+5} ${oy+67}L${x-1} ${oy+(du===16?98:90)}" stroke="${L}" stroke-width="1.7"/>`;
   for(let q=0;q<(du===16?2:1);q++)g+=`<circle cx="${x-4-q*2}" cy="${oy+68+q*11}" r="2.8" fill="${L}"/><path d="M${x-4-q*2} ${oy+70+q*11}Q${x+1-q*2} ${oy+73+q*11} ${x+5-q*2} ${oy+67+q*11}" fill="none" stroke="${L}" stroke-width="1.6"/>`;return g};
 let XS=[],WS=[],OY=[];
+/* Desenho das lições escritas por notas: barras de ligação, ligaduras, fermatas, pausas, compasso e troca de armadura como no livro */
+const keySigSvg=(s,x,y,sh)=>ordOf(s).map((j,q)=>`<use href="#${s.some(v=>v>0)?'gS':'gF'}" transform="translate(${x+q*11} ${y(j+sh)})" fill="var(--line)"/>`).join('');
+const ordOf=s=>(s.some(x=>x>0)?SHP:FLT).slice(0,s.filter(x=>x).length);
+const cancOf=(a,b)=>ordOf(a).filter(j=>{const l=((j%7)+7)%7;return a[l]&&!b[l]});
+function drawK(){
+  const C=CL[clef],n=items.length,svg=$('staff'),SYS=186,MS=items.ms,met=items.met,L='var(--line)';
+  const LW=Math.max(320,Math.round(Math.max(420,Math.min(900,($('sw').clientWidth||760)*1.15))/ZOOM));
+  const nm=$('shownames').checked,nu=$('shownum').checked;
+  /* acidentes: valem até a barra; no compasso seguinte aparece o de cortesia */
+  let pv={},psg=null;MS.forEach(M=>{const st={};if(psg&&psg.join()!==M.sg.join())pv={};M.el.forEach(e=>{if(e.r)return;const it=items[e.i],j=idxOf(it),l=((j%7)+7)%7,nd=need(it),b=it.sg[l];
+    e.ac=!e.cont&&(nd!==(j in st?st[j]:b)||(!(j in st)&&j in pv&&pv[j]!==b&&nd===b)||(e.xa&&!(j in st)));e.nd=nd;e.ix=j;if(!e.cont||j in st)st[j]=nd});pv=st;psg=M.sg});
+  const bw={16:27,8:30,6:28,7:38,4:37,5:46,2:54,3:64,1:60};
+  MS.forEach((M,m)=>{M.ch=m>0&&MS[m-1].sg.join()!==M.sg.join()?cancOf(MS[m-1].sg,M.sg):null;M.cw=M.ch?(M.ch.length+ordOf(M.sg).length)*11+16:0;
+    M.w=12+(M.rep2?16:0);M.el.forEach(e=>{e.w=e.r?(e.r===16?20:e.r===1?60:26):bw[e.du]+(e.ac?9:0)+(!e.cont&&items[e.i].eq?8:0);M.w+=e.w})});
+  const sys=[];let c=null;MS.forEach((M,m)=>{const x0=70+ordOf(M.sg).length*11+(m?8:34);if(!c||c.w+M.w+M.cw>LW-14-c.x0){c={a:m,b:m+1,w:M.w,x0};sys.push(c)}else{c.b=m+1;c.w+=M.w+M.cw}});
+  XS=[];WS=[];OY=[];let h=GDEFS,top='';
+  const bar=(x,oy,w)=>`<line x1="${x}" x2="${x}" y1="${oy+50}" y2="${oy+98}" stroke="${L}" stroke-width="${w||1.4}"/>`,dots=(x,oy)=>`<circle cx="${x}" cy="${oy+68}" r="2.6" fill="${L}"/><circle cx="${x}" cy="${oy+80}" r="2.6" fill="${L}"/>`;
+  const all=[];
+  sys.forEach((S,r)=>{
+    const oy=r*SYS+12,y=i=>oy+98-(i-C.bot)*6,last=r===sys.length-1,av=LW-14-S.x0,k=last?Math.min(1.25,av/S.w):Math.min(1.8,av/S.w),XE=S.x0+S.w*k;S.XE=XE;
+    for(let i=0;i<5;i++)h+=`<line x1="10" x2="${XE}" y1="${oy+50+i*12}" y2="${oy+50+i*12}" stroke="${L}" stroke-width="1.1"/>`;
+    h+=bar(10,oy,1.5)+(clef==='bass'?BASSG(oy):CLEFG(oy))+keySigSvg(MS[S.a].sg,68,y,C.sh);
+    if(!r){const mx=70+ordOf(MS[0].sg).length*11+12,T=(t,yy,s)=>`<text x="${mx}" y="${yy}" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-weight="900" font-size="${s}" fill="${L}">${t}</text>`;
+      h+=met==='C'?T('C',oy+85,33):T(met[0],oy+72.5,31)+T(met[2],oy+96.5,31)}
+    let x=S.x0;
+    for(let m=S.a;m<S.b;m++){const M=MS[m];
+      if(m>S.a){h+=bar(x,oy);if(M.ch){h+=bar(x-4,oy);const z=x+12;M.ch.forEach((j,q)=>{h+=`<use href="#gN" transform="translate(${z+q*11} ${y(j+C.sh)})" fill="${L}"/>`});h+=keySigSvg(M.sg,z+M.ch.length*11,y,C.sh);x+=M.cw*k}}
+      if(M.rep1){h+=bar(x+1,oy,4)+bar(x+6,oy)+dots(x+12,oy);x+=8}
+      x+=6*k;M.el.forEach(e=>{const w=e.w*k-(M.rep1?8/M.el.length:0);e.x=x+w/2+(e.ac?4:0);e.W=w;e.oy=oy;e.s=r;
+        if(e.r)h+=REST(e.x,oy,e.r);else{e.y=y(e.ix);if(!e.cont){XS[e.i]=x+w/2;WS[e.i]=w;OY[e.i]=oy}all.push(e)}x+=w});x+=(M.rep2?22:6)*k;
+      if(M.rep2)h+=dots(x-13,oy)}
+    h+=last?bar(XE-7,oy,1.5)+bar(XE-2,oy,4.2):bar(XE,oy,1.5);
+  });
+  const colOf=i=>status[i]==='ok'?'var(--ok)':status[i]==='bad'?'var(--bad)':(i===cur?'var(--acc)':L),mid=C.bot+4;
+  /* direção das hastes: a nota mais distante da linha do meio decide pelo grupo inteiro */
+  const grp={};all.forEach(e=>{if(e.g!=null)(grp[e.g]=grp[e.g]||[]).push(e);else e.up=e.ix<mid});
+  Object.values(grp).forEach(G=>{let a=0;G.forEach(e=>{const d=mid-e.ix;if(Math.abs(d)>Math.abs(a))a=d});const s=G.reduce((v,e)=>v+mid-e.ix,0),up=a===0?s>0:a>0;G.forEach(e=>e.up=up);
+    const sg=up?-1:1,X=e=>e.x-sg*7.7,f=G[0],z=G[G.length-1],dx=X(z)-X(f),sl=dx?Math.max(-9,Math.min(9,(z.y-f.y)*.45))/dx:0,two=G.some(e=>e.du===16),min=two?39:33;
+    let b=null;G.forEach(e=>{const v=e.y+sg*min-sl*(X(e)-X(f));b=b===null?v:up?Math.min(b,v):Math.max(b,v)});
+    const ln=(xx,o)=>b+sl*(xx-X(f))-sg*o,beam=(x1,x2,o)=>{top+=`<path d="M${x1} ${ln(x1,o)}L${x2} ${ln(x2,o)}V${ln(x2,o)-sg*5}L${x1} ${ln(x1,o)-sg*5}Z" fill="${L}"/>`};
+    G.forEach(e=>e.tip=ln(X(e),0));beam(X(f)-.7,X(z)+.7,0);
+    for(let q=0;q<G.length;q++)if(G[q].du===16){let p=q;while(p+1<G.length&&G[p+1].du===16&&!G[p+1].ar)p++;
+      if(p>q)beam(X(G[q])-.7,X(G[p])+.7,8);else{const left=q===G.length-1||(q>0&&!(G[q].ar));const u=left?-1:1;beam(Math.min(X(G[q]),X(G[q])+u*10),Math.max(X(G[q]),X(G[q])+u*10),8)}q=p}
+    if(f.du===6)top+=`<text x="${(X(f)+X(z))/2}" y="${ln((X(f)+X(z))/2,0)+(up?-6:15)}" text-anchor="middle" font-size="13" font-style="italic" font-weight="800" fill="${L}">3</text>`});
+  all.forEach(e=>{const it=items[e.i],i=e.i,{x,oy,y:yy,W}=e,col=colOf(i),sg=e.up?-1:1;
+    if(i===hl)h+=`<rect x="${x-W/2+1}" y="${oy+28}" width="${W-2}" height="104" rx="10" fill="#ff9600" opacity=".25"/>`;
+    if(i===cur&&status[i]!=='ok'){h+=`<rect x="${x-W/2+1}" y="${oy+28}" width="${W-2}" height="104" rx="10" fill="var(--acc)" opacity=".1"/>`;if(rt&&!e.cont)h+=`<rect id="ph" x="${x-W/2+2}" y="${oy+28}" width="0" height="104" rx="10" fill="var(--acc)" opacity=".3"/>`}
+    for(let k=C.bot-2;k>=e.ix;k-=2)h+=`<line x1="${x-12}" x2="${x+12}" y1="${oy+98-(k-C.bot)*6}" y2="${oy+98-(k-C.bot)*6}" stroke="${col}" stroke-width="1.4"/>`;
+    for(let k=C.bot+10;k<=e.ix;k+=2)h+=`<line x1="${x-12}" x2="${x+12}" y1="${oy+98-(k-C.bot)*6}" y2="${oy+98-(k-C.bot)*6}" stroke="${col}" stroke-width="1.4"/>`;
+    if(e.ac)h+=`<use href="#${e.nd>0?'gS':e.nd<0?'gF':'gN'}" transform="translate(${x-17} ${yy})" fill="${col}"/>`;
+    h+=`<use href="#${e.du===1?'gW':e.du===2||e.du===3?'gH':'gQ'}" transform="translate(${x} ${yy})" fill="${col}"/>`;
+    if([3,5,7].includes(e.du))h+=`<circle cx="${x+14}" cy="${e.ix%2===C.bot%2?yy-5:yy}" r="2.6" fill="${col}"/>`;
+    if(e.tip==null)e.tip=yy+sg*41;
+    if(e.du!==1){const sx=x-sg*7.7;h+=`<line x1="${sx}" x2="${sx}" y1="${yy+sg}" y2="${e.tip}" stroke="${col}" stroke-width="1.5"/>`;
+      if(e.g==null&&(e.du===8||e.du===16))for(let q=0;q<(e.du===16?2:1);q++){const fy=e.tip-sg*q*9,s=-sg;h+=`<path d="M${sx} ${fy}c1 ${s*9} 11 ${s*10} 8 ${s*23}c0 ${-s*8} -5 ${-s*11} -8 ${-s*13}z" fill="${col}"/>`}}
+    if(e.fm){const fy=Math.min(oy+42,(e.up?e.tip:yy)-9);h+=`<path d="M${x-11} ${fy}A11 11 0 0 1 ${x+11} ${fy}A11 8.5 0 0 0 ${x-11} ${fy}Z" fill="${L}"/><circle cx="${x}" cy="${fy-1.5}" r="2" fill="${L}"/>`}
+    if(e.cont)return;
+    if(it.key){const lw=it.key.length*7.6,lx=Math.min(XS[i]-WS[i]/2+2,LW-lw-18);h+=`<path d="M${lx} ${oy+14}V${oy+3}H${lx+10}" fill="none" stroke="var(--acc)" stroke-width="2"/><text x="${lx+14}" y="${oy+7}" font-size="13" font-weight="800" fill="var(--acc)">${it.key}</text>`}
+    const lc=status[i]==='ok'?'var(--ok)':(rec[i]&&rec[i].e?'var(--bad)':'var(--mute)');
+    if(nu)h+=`<text x="${x}" y="${oy+152}" text-anchor="middle" font-size="15" font-weight="${it.eq?900:800}" fill="${it.eq&&lc==='var(--mute)'?'var(--acc)':lc}">${it.eq||label(it)}</text>`;
+    if(nm)h+=`<text x="${x}" y="${oy+167}" text-anchor="middle" font-size="11" fill="${lc}">${nameOf(it)}</text>`});
+  h+=top;
+  /* ligaduras: arco cheio no mesmo sistema, dois meios arcos quando troca de linha */
+  const arc=(x1,y1,x2,y2,s,ht)=>{const a=s*ht;h+=`<path d="M${x1} ${y1}C${x1+(x2-x1)*.25} ${y1+a} ${x1+(x2-x1)*.75} ${y2+a} ${x2} ${y2}C${x1+(x2-x1)*.75} ${y2+a-s*2.6} ${x1+(x2-x1)*.25} ${y1+a-s*2.6} ${x1} ${y1}Z" fill="${L}"/>`};
+  all.forEach((e,q)=>{if(e.ti){const z=all[q+1],s=e.up?1:-1,a=e.y+s*8;if(z.s===e.s)arc(e.x+5,a,z.x-5,a,s,9);else{arc(e.x+5,a,sys[e.s].XE-3,a,s,7);arc(z.x-26,a+z.oy-e.oy,z.x-5,a+z.oy-e.oy,s,7)}}});
+  let op=null;all.forEach((e,q)=>{if(e.s2&&op!=null){const G=all.slice(op,q+1),s=G.every(v=>v.up)?1:-1,Y=v=>s>0?v.y+10:(v.up?v.tip-5:v.y-10);
+      for(let r=G[0].s;r<=e.s;r++){const P=G.filter(v=>v.s===r),a=P[0],z=P[P.length-1],x1=r>G[0].s?a.x-24:a.x,x2=r<e.s?sys[r].XE-3:z.x,y1=Y(a),y2=Y(z),ex=s>0?Math.max(...P.map(Y)):Math.min(...P.map(Y)),ht=Math.max(9,(s*(ex-(y1+y2)/2)+7)/.75);arc(x1,y1,x2,y2,s,ht)}op=null}
+    if(e.s1)op=q});
+  svg.setAttribute('viewBox',`0 0 ${LW} ${sys.length*SYS+2}`);svg.style.minWidth='';svg.innerHTML=h;
+  drawTarget();updScore();
+}
 function draw(){
-  const C=CL[clef],ks=ksig(),KD=keyed(items[0]),nks=KD?Math.max(...items.map(it=>it.sg.filter(x=>x).length)):ks.filter(x=>x).length,ord=ks.some(x=>x>0)?SHP:FLT,ordOf=s=>(s.some(x=>x>0)?SHP:FLT).slice(0,s.filter(x=>x).length),n=items.length,svg=$('staff'),LG=MODS[mi].book===2?92:0;
+  if(items.length&&keyed(items[0])&&items.ms)return drawK();
+  const C=CL[clef],ks=ksig(),nks=ks.filter(x=>x).length,ord=ks.some(x=>x>0)?SHP:FLT,n=items.length,svg=$('staff'),LG=MODS[mi].book===2?92:0;
   const LW=Math.max(320,Math.round(Math.max(420,Math.min(MODS[mi].book===2?1100:900,($('sw').clientWidth||760)*(MODS[mi].book===2?1.4:1.15)))/ZOOM)),X0=70+nks*10+26,AV=LW-X0-24,SYS=MODS[mi].book===2?162:175;
-  const RW=22,chgAt=i=>KD&&i>0&&items[i].sg.join()!==items[i-1].sg.join(),canc=i=>ordOf(items[i-1].sg).filter(j=>!items[i].sg[((j%7)+7)%7]),sgW=i=>chgAt(i)?(canc(i).length+ordOf(items[i].sg).length)*11+16:0,
-    preW=i=>KD?((items[i].pre||[]).length*RW):0,postW=i=>KD?((items[i].post||[]).length*RW):0,kw={16:.85,8:.95,6:.95,7:1.1,5:1.2};
-  const wt=i=>34*(kw[items[i].du]?kw[items[i].du]:items[i].du===4?1:items[i].du===2?1.5:items[i].du===3?1.8:(mode==='book'&&MODS[mi].book===2?1.2:2)),per=bars.length?999:4,segs=[];
+  const wt=i=>34*(items[i].du===4?1:items[i].du===2?1.5:items[i].du===3?1.8:(mode==='book'&&MODS[mi].book===2?1.2:2)),per=bars.length?999:4,segs=[];
   const bs=[0,...bars,n].filter((v,i,a)=>i===0||v!==a[i-1]);
   for(let m=0;m<bs.length-1;m++)for(let a=bs[m];a<bs[m+1];a+=per)segs.push([a,Math.min(bs[m+1],a+per)]);
-  const sw=g=>{let w=14;for(let i=g[0];i<g[1];i++)w+=wt(i)+sgW(i)+preW(i)+postW(i);return w},sys=[];let c=null;
+  const sw=g=>{let w=14;for(let i=g[0];i<g[1];i++)w+=wt(i);return w},sys=[];let c=null;
   segs.forEach(g=>{const w=sw(g);if(!c||c.w+w>AV){c={g:[g],w};sys.push(c)}else{c.g.push(g);c.w+=w}});
-  XS=[];WS=[];OY=[];let h='<defs><path id="gQ" d="M7.82 -3.32A8.5 5.7 -23 1 0 -7.82 3.32A8.5 5.7 -23 1 0 7.82 -3.32Z"/><path id="gH" fill-rule="evenodd" d="M7.82 -3.32A8.5 5.7 -23 1 0 -7.82 3.32A8.5 5.7 -23 1 0 7.82 -3.32ZM3.92 -4.67A6.1 1.8 -50 1 0 -3.92 4.67A6.1 1.8 -50 1 0 3.92 -4.67Z"/><path id="gW" fill-rule="evenodd" d="M10.60 0.00A10.6 6.2 0 1 0 -10.60 -0.00A10.6 6.2 0 1 0 10.60 0.00ZM2.49 -4.68A5.3 3.1 -62 1 0 -2.49 4.68A5.3 3.1 -62 1 0 2.49 -4.68Z"/><path id="gS" d="M-3.9 -14.6L-2.5 -15.2V16.2L-3.9 16.8Z M2.5 -16.8L3.9 -16.2V15.2L2.5 15.8Z M-6.8 -2.4L6.8 -6.4V-2.4L-6.8 1.6Z M-6.8 5.6L6.8 1.6V5.6L-6.8 9.6Z"/><path id="gF" fill-rule="evenodd" d="M-3.4 -21H-1.9V-3.4C-.1 -5.4 2.7 -5.8 4.7 -4.3C7.1 -2.4 6.9 1.4 4.1 4.5C2.3 6.5 -.2 8.3 -3.4 10.2Z M-1.9 6.8C.1 5.6 3.5 3.2 4 .7C4.3 -1.3 2.5 -2.6 .8 -2.2C-.6 -1.9 -1.9 -.4 -1.9 1.2Z"/><path id="gN" fill-rule="evenodd" d="M-3.6 -16.2H-2.2V-5.4L3.6 -7V16.2H2.2V5.2L-3.6 6.8Z M-2.2 -2.4L2.2 -3.6V1.6L-2.2 2.8Z"/></defs>'+(LG?LEGEND(LW):'');
+  XS=[];WS=[];OY=[];let h=GDEFS+(LG?LEGEND(LW):'');
   sys.forEach((S,r)=>{
     const oy=r*SYS+LG,y=i=>oy+98-(i-C.bot)*6,last=r===sys.length-1,k=last?Math.min(sys.length>1?1.08:1.4,AV/S.w):Math.min(2.2,AV/S.w),XE=last?Math.min(LW-12,X0+S.w*k+6):Math.min(LW-12,X0+S.w*k+12);
     for(let i=0;i<5;i++)h+=`<line x1="10" x2="${XE+2}" y1="${oy+50+i*12}" y2="${oy+50+i*12}" stroke="var(--line)" stroke-width="1.1"/>`;
     h+=`<line x1="10" x2="10" y1="${oy+50}" y2="${oy+98}" stroke="var(--line)" stroke-width="1.5"/>${last?`<line x1="${XE-6}" x2="${XE-6}" y1="${oy+50}" y2="${oy+98}" stroke="var(--line)" stroke-width="1.5"/>`:''}<line x1="${XE}" x2="${XE}" y1="${oy+50}" y2="${oy+98}" stroke="var(--line)" stroke-width="${last?4.2:1.6}"/>`;
     h+=clef==='treble'?CLEFG(oy):clef==='bass'?BASSG(oy):ALTOG(oy);
-    const s0=KD?items[S.g[0][0]].sg:null;
-    if(KD)ordOf(s0).forEach((j,q)=>{h+=`<use href="#${s0.some(x=>x>0)?'gS':'gF'}" transform="translate(${68+q*11} ${y(j+C.sh)})" fill="var(--line)"/>`});
-    else for(let q=0;q<nks;q++)h+=`<use href="#${ord===SHP?'gS':'gF'}" transform="translate(${68+q*11} ${y(ord[q]+C.sh)})" fill="var(--line)"/>`;
+    for(let q=0;q<nks;q++)h+=`<use href="#${ord===SHP?'gS':'gF'}" transform="translate(${68+q*11} ${y(ord[q]+C.sh)})" fill="var(--line)"/>`;
     let x=X0;S.g.forEach((g,si)=>{
       if(si>0&&bars.includes(g[0]))h+=`<line x1="${x}" x2="${x}" y1="${oy+50}" y2="${oy+98}" stroke="var(--line)" stroke-width="1.4"/>`;
-      const c0=chgAt(g[0]);if(c0&&si>0){h+=`<line x1="${x-4}" x2="${x-4}" y1="${oy+50}" y2="${oy+98}" stroke="var(--line)" stroke-width="1.4"/>`;let sx=x+12;const nw=items[g[0]].sg;canc(g[0]).forEach(j=>{h+=`<use href="#gN" transform="translate(${sx} ${y(j+C.sh)})" fill="var(--line)"/>`;sx+=11});ordOf(nw).forEach(j=>{h+=`<use href="#${nw.some(v=>v>0)?'gS':'gF'}" transform="translate(${sx} ${y(j+C.sh)})" fill="var(--line)"/>`;sx+=11})}
-      if(c0&&si>0)x+=sgW(g[0])*k;
-      x+=7*k;for(let i=g[0];i<g[1];i++){const w=wt(i)*k;(KD&&items[i].pre||[]).forEach(r=>{h+=REST(x+RW*k/2,oy,r);x+=RW*k});if(KD&&items[i].post)items[i].post.forEach((r,q)=>{h+=REST(x+w+RW*k*(q+.5),oy,r)});XS[i]=x+w/2;WS[i]=w;OY[i]=oy;x+=w+postW(i)*k}x+=7*k});
+      x+=7*k;for(let i=g[0];i<g[1];i++){const w=wt(i)*k;XS[i]=x+w/2;WS[i]=w;OY[i]=oy;x+=w}x+=7*k});
   });
-  /* acidentes: valem até a barra; no compasso seguinte aparece o bequadro de cortesia */
-  const AC=[];if(KD){let st={},pv={};items.forEach((it,i)=>{if(i&&bars.includes(i)){pv=chgAt(i)?{}:st;st={}}const j=idxOf(it),l=((j%7)+7)%7,nd=need(it),b=it.sg[l];AC[i]=nd!==(j in st?st[j]:b)||(!(j in st)&&j in pv&&pv[j]!==b&&nd===b&&!chgAt(i));st[j]=nd})}
   items.forEach((it,i)=>{
     const x=XS[i],W=WS[i],oy=OY[i],idx=idxOf(it),y=j=>oy+98-(j-C.bot)*6,yy=y(idx);
     const col=status[i]==='ok'?'var(--ok)':status[i]==='bad'?'var(--bad)':(i===cur?'var(--acc)':'var(--line)');
@@ -760,23 +834,22 @@ function draw(){
     for(let k=C.bot+10;k<=idx;k+=2)h+=`<line x1="${x-14}" x2="${x+14}" y1="${y(k)}" y2="${y(k)}" stroke="${col}" stroke-width="1.4"/>`;
     if(i===hl)h+=`<rect x="${x-W/2+2}" y="${oy+28}" width="${W-4}" height="104" rx="10" fill="#ff9600" opacity=".25"/>`;
     if(i===cur&&status[i]!=='ok'){h+=`<rect x="${x-W/2+2}" y="${oy+28}" width="${W-4}" height="104" rx="10" fill="var(--acc)" opacity=".1"/>`;if(rt)h+=`<rect id="ph" x="${x-W/2+2}" y="${oy+28}" width="0" height="104" rx="10" fill="var(--acc)" opacity=".3"/>`}
-    const nd=need(it),ABS=mode==='book'&&MODS[mi].book===2;if(KD?AC[i]:ABS?it.bang:nd!==ks[((idx%7)+7)%7])h+=`<use href="#${nd>0?'gS':nd<0?'gF':'gN'}" transform="translate(${x-19} ${yy})" fill="${col}"/>`;
+    const nd=need(it),ABS=mode==='book'&&MODS[mi].book===2;if(ABS?it.bang:nd!==ks[((idx%7)+7)%7])h+=`<use href="#${nd>0?'gS':nd<0?'gF':'gN'}" transform="translate(${x-19} ${yy})" fill="${col}"/>`;
     h+=`<use href="#${it.du===1?'gW':it.du===2||it.du===3?'gH':'gQ'}" transform="translate(${x} ${yy})" fill="${col}"/>`;if(it.du===3)h+=`<circle cx="${x+16}" cy="${yy-4}" r="2.6" fill="${col}"/>`;
-    if(it.du===5||it.du===7)h+=`<circle cx="${x+14}" cy="${yy-4}" r="2.6" fill="${col}"/>`;
-    if([8,16,6,7].includes(it.du)){const up=idx<C.bot+4,s=up?1:-1,fx=x+(up?7.7:-7.7);for(let q=0;q<(it.du===16?2:1);q++){const fy=yy-s*(41-q*9);h+=`<path d="M${fx} ${fy}c1 ${s*9} 11 ${s*10} 8 ${s*23}c0 ${-s*8} -5 ${-s*11} -8 ${-s*13}z" fill="${col}"/>`}
-      if(it.du===6){let c=0;for(let j=i-1;j>=0&&items[j].du===6;j--)c++;if(c%3===1)h+=`<text x="${x}" y="${yy-s*52+4}" text-anchor="middle" font-size="13" font-style="italic" font-weight="800" fill="var(--line)">3</text>`}}
-    if(it.key)h+=`<path d="M${x-W/2+2} ${oy+22}V${oy+12}H${x-W/2+12}" fill="none" stroke="var(--acc)" stroke-width="2"/><text x="${x-W/2+16}" y="${oy+16}" font-size="13" font-weight="800" fill="var(--acc)">${it.key}</text>`;
     if(it.du!==1)h+= idx<C.bot+4?`<line x1="${x+7.7}" x2="${x+7.7}" y1="${yy-1}" y2="${yy-41}" stroke="${col}" stroke-width="1.5"/>`:`<line x1="${x-7.7}" x2="${x-7.7}" y1="${yy+1}" y2="${yy+41}" stroke="${col}" stroke-width="1.5"/>`;
     const lc=status[i]==='ok'?'var(--ok)':(rec[i]&&rec[i].e?'var(--bad)':'var(--mute)');
-    if($('shownum').checked&&MODS[mi].book!==2)h+=`<text x="${x}" y="${oy+150}" text-anchor="middle" font-size="15" font-weight="${it.eq?900:800}" fill="${it.eq&&lc==='var(--mute)'?'var(--acc)':lc}">${it.eq||label(it)}</text>`;
+    if($('shownum').checked&&MODS[mi].book!==2)h+=`<text x="${x}" y="${oy+150}" text-anchor="middle" font-size="15" font-weight="800" fill="${lc}">${label(it)}</text>`;
     if($('shownames').checked&&MODS[mi].book!==2)h+=`<text x="${x}" y="${oy+165}" text-anchor="middle" font-size="11" fill="${lc}">${nameOf(it)}</text>`;
   });
   if(MODS[mi].book===2)for(let i=0;i<n-1;i++){const d=midi(items[i+1])-midi(items[i]),a=Math.abs(d);if(a!==3&&a!==4)continue;
     const up=d>0,mj=a===4,t=mj?(up?'DO–MI':'MI–DO'):(up?'MI–SOL':'SOL–MI'),col=mj?'var(--ok)':'var(--acc)',y0=OY[i]+144,cross=OY[i]!==OY[i+1],x1=XS[i]+4,x2=cross?Math.min(LW-14,x1+46):XS[i+1]-4,xm=(x1+x2)/2;
     h+=`<path d="M${x1} ${y0-9}V${y0-5}H${x2}${cross?'':`V${y0-9}`}" fill="none" stroke="${col}" stroke-width="1.5" opacity=".75"/><text x="${cross?x1:xm}" y="${y0+9}" text-anchor="${cross?'start':'middle'}" font-size="12.5" font-weight="900" fill="${col}">${up?'↗':'↘'} ${t}${cross?' ›':''}</text>`}
   svg.setAttribute('viewBox',`0 0 ${LW} ${sys.length*SYS+6+LG}`);svg.style.minWidth='';svg.innerHTML=h;
-  $('target').textContent=cur<n?label(items[cur])+' · '+nameOf(items[cur])+(()=>{const mm=midi(items[cur])-need(items[cur])-($('voice').value==='m'?12:0);return String(Math.floor(mm/12)-1)})()+($('anyoct').checked?' (qualquer oitava)':''):'✓';
+  drawTarget();
   updScore();
+}
+function drawTarget(){const n=items.length;
+  $('target').textContent=cur<n?label(items[cur])+' · '+nameOf(items[cur])+(()=>{const mm=midi(items[cur])-need(items[cur])-($('voice').value==='m'?12:0);return String(Math.floor(mm/12)-1)})()+($('anyoct').checked?' (qualquer oitava)':''):'✓';
 }
 function updScore(){
   const e=rec.filter(r=>r.e).length,mx=Math.floor(items.length*(1-PASS));
@@ -1252,10 +1325,11 @@ function goRhythm(){
   if(!running){setMsg('Ative o microfone na tela de módulos.');return}
   if(rt){setup(curStr,mode);return}
   ac();setup(curStr,mode);mg=ctx.createGain();mg.connect(ctx.destination);$('go').textContent='■ Parar';
-  const bd=60000/+$('bpm').value,S=[],E=[];let t=4*bd;
-  const rb=a=>(a||[]).reduce((s,d)=>s+BEATS[d]*bd,0);items.forEach(it=>{t+=rb(it.pre);S.push(t);t+=BEATS[it.du]*bd;E.push(t);t+=rb(it.post)});
+  const KD=keyed(items[0]),U=KD&&items.met==='6/8'?1.5:1,N=!KD?4:items.met==='C'?4:U>1?2:+items.met[0],bd=60000/+$('bpm').value,q=bd/U,S=[],E=[];/* 6/8: o andamento conta a semínima pontuada */
+  const first=KD?items.ms[0].el.reduce((s,e)=>s+BEATS[e.r||e.du],0)/U:N,lead=(KD&&N<3?N*2:N)+(KD&&first<N-.01?N-first:0);let t=lead*bd;
+  const rb=a=>(a||[]).reduce((s,d)=>s+BEATS[d]*q,0);items.forEach(it=>{t+=rb(it.pre);S.push(t);t+=bt(it)*q;E.push(t);t+=rb(it.post)});
   rt={lb:-1,t0:performance.now()+50,bd,S,E,ok:items.map(()=>0),fin:-1,last:performance.now(),tot:t};
-  const c0=ctx.currentTime+.05;for(let b=0;b<Math.ceil(t/bd);b++)click(c0+b*bd/1000,b<4);
+  const c0=ctx.currentTime+.05;for(let b=0;b<Math.ceil(t/bd-.01);b++)click(c0+b*bd/1000,KD?b%N===0:b<4);
   muteUntil=0;ensureLoop();
 }
 function rhythmTick(now,f){
@@ -1338,8 +1412,8 @@ function playSeq(){
   ac();playing=true;$('wupiano').textContent='■ Parar';
   let t=100;
   items.forEach((it,i)=>{
-    if(bars.includes(i))t+=280;
-    const tt=t;timers.push(setTimeout(()=>{hl=i;draw();piano(midi(it)-(vOct()<1?12:0))},tt));t+=keyed(it)?760*BEATS[it.du]:620*(it.du===2?1.6:it.du===3?2:it.du===1?2.4:1);
+    const KD=keyed(it),rb=a=>(a||[]).reduce((s,d)=>s+BEATS[d]*760,0),ln=bt(it)*760;if(KD)t+=rb(it.pre);else if(bars.includes(i))t+=280;
+    const tt=t;timers.push(setTimeout(()=>{hl=i;draw();const mm=midi(it)-(vOct()<1?12:0);if(!KD||!pianoF(f2m(mm),.8,Math.max(.12,ln/1000-.08)))piano(mm)},tt));t+=KD?ln+rb(it.post):620*(it.du===2?1.6:it.du===3?2:it.du===1?2.4:1);
   });
   muteUntil=performance.now()+t+2500;timers.push(setTimeout(stopSeq,t+900));
 }

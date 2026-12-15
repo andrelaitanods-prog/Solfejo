@@ -216,7 +216,7 @@ input[type=time]{font:inherit;font-weight:800;padding:6px 8px;border-radius:10px
 
 /* ===== v12: afinador cartum, rosto, Pozzoli ===== */
 .gauge{max-width:380px;margin:8px auto 2px}.gauge svg{width:100%;height:auto;display:block;overflow:visible}
-#needle{transform-origin:150px 156px;transform-box:view-box;transition:transform .12s cubic-bezier(.3,1.7,.5,1)}
+#needle{transform-origin:150px 156px;transform-box:view-box}
 .gauge .mo2,.gauge .spk{display:none}.gauge.in .mo2{display:block}.gauge.in .mo1{display:none}.gauge.in .hub{fill:#c8f08f}
 .gauge.in .spk{display:block}.gauge .spk polygon{transform-box:fill-box;transform-origin:center;animation:spk .7s ease-in-out infinite alternate}.gauge .spk polygon:nth-child(2){animation-delay:.2s}.gauge .spk polygon:nth-child(3){animation-delay:.4s}
 @keyframes spk{from{transform:scale(.7) rotate(-10deg)}to{transform:scale(1.2) rotate(12deg)}}
@@ -896,7 +896,7 @@ function setup(str,m){
   if(playing)stopSeq();
   const v=+$('key').value;curKey=v<0?BKS()[bi>=0?bi:lastBi][1]:v;
   rt=null;stopMetro();$('go').textContent='▶ Começar';curStr=str;const r=toks2items(str);items=r.its;bars=r.bs;cur=0;status=items.map(()=> 'p');rec=items.map(()=>({e:0,s:0,c:0}));
-  holdStart=holdAcc=0;noteStart=performance.now();off=0;mode=m;$('hold').style.width='0';$('res').classList.add('hide');
+  holdStart=holdAcc=0;noteStart=performance.now();off=0;needAtk=false;outT=0;mode=m;$('hold').style.width='0';$('res').classList.add('hide');
   draw();setMsg(rm==='rhythm'?'Modo ritmo: toque em Começar (4 tempos de contagem).':running?'Cante a primeira nota.':'Ative o microfone na tela de módulos.');
 }
 function startWarm(k){
@@ -981,18 +981,36 @@ $('res').onclick=e=>{const a=e.target.dataset&&e.target.dataset.a;if(!a)return;
   else if(a==='new'||a==='rev')startEx()};
 
 /* ---------- Detecção de altura ---------- */
-/* YIN (de Cheveigné & Kawahara) em sinal reduzido pela metade + refinamento na taxa cheia,
-   mediana das últimas leituras para o ponteiro não pular. Faixa: ~50 Hz (Sol1) a ~1100 Hz. */
-let nf=0,lastF=0,stab=0,fh=[],miss=0,yd=null,ydn=null;
-function detect(b,sr){const f=detect0(b,sr);
-  if(f<0){if(++miss>4){fh.length=0;lastF=0;stab=0}return -1}
-  miss=0;const m=69+12*Math.log2(f/440);
-  /* salto isolado (oitava errada, ruído): ignora até se repetir 3 vezes; aí é uma nota nova */
-  if(fh.length&&Math.abs(m-med(fh))>1.5){stab++;if(stab<3)return fh.length>=3?440*Math.pow(2,(med(fh)-69)/12):-1;fh.length=0}
-  stab=0;fh.push(m);if(fh.length>7)fh.shift();if(fh.length<3)return -1;
-  lastF=440*Math.pow(2,(med(fh)-69)/12);return lastF}
-function med(a){const c=a.slice().sort((x,y)=>x-y),n=c.length;return n%2?c[n>>1]:(c[n/2-1]+c[n/2])/2}
-function detect0(b,sr){
+const PITCH=(()=>{
+/* YIN (de Cheveigné & Kawahara) em sinal reduzido pela metade + refinamento na taxa cheia. Faixa: ~50 Hz (Sol1) a ~1100 Hz.
+   Três etapas: (1) detect0 acha os períodos possíveis e escolhe a fundamental, não um harmônico dela;
+   (2) track descarta saltos isolados; (3) center tira a média de um ciclo ou mais de vibrato: é a altura que o ouvido percebe. */
+let nf=0,lastF=0,miss=0,yd=null,ydn=null,PH=[],PJ=[],dT=0,dF=-1;
+const med=a=>{const c=a.slice().sort((x,y)=>x-y),n=c.length;return n%2?c[n>>1]:(c[n/2-1]+c[n/2])/2};
+const f2c=f=>69+12*Math.log2(f/440),c2f=m=>440*Math.pow(2,(m-69)/12);
+function resetPitch(){PH=[];PJ=[];miss=0;dF=-1;lastF=0}
+/* win = janela da média em ms: longa (nota sustentada) ou curta (modo ritmo) */
+function detect(b,sr,now,win){
+  if(now-dT<13)return dF;dT=now;win=win||420;
+  const last=PH.length?med(PH.slice(-5).map(p=>p[1])):null,f=detect0(b,sr,last);
+  if(f<0){if(!miss)miss=now;if(now-miss>90)resetPitch();return dF}
+  miss=0;const m=f2c(f);
+  if(last!=null&&Math.abs(m-last)>1.5){
+    /* salto: só vale se a nova altura se firmar; oitava e quinta composta (harmônicos) precisam de mais tempo */
+    if(PJ.length&&Math.abs(m-PJ[PJ.length-1][1])>1)PJ=[];PJ.push([now,m]);
+    const j=Math.abs(m-last),harm=[12,19,24].some(h=>Math.abs(j-h)<.8);
+    if(now-PJ[0][0]<(harm?110:45))return dF;
+    PH=PJ;PJ=[]}
+  else{PJ=[];PH.push([now,m])}
+  while(PH.length&&now-PH[0][0]>win)PH.shift();
+  /* mudança pequena de nota (até um tom e meio): os últimos 110 ms ficam todos do mesmo lado, longe da média */
+  const c=avg(PH),r=PH.filter(p=>now-p[0]<110),ds=r.map(p=>p[1]-c);
+  if(now-PH[0][0]>160&&r.length>4&&(Math.min(...ds)>.45||Math.max(...ds)<-.45))PH=r.slice(-4);
+  if(PH.length<3)return dF;
+  return dF=lastF=c2f(avg(PH))}
+/* média sem os 15% extremos de cada lado */
+function avg(h){const a=h.map(p=>p[1]).sort((x,y)=>x-y),k=Math.floor(a.length*.15);let s=0;for(let i=k;i<a.length-k;i++)s+=a[i];return s/(a.length-2*k)}
+function detect0(b,sr,last){
   let e=0;for(let i=0;i<b.length;i++)e+=b[i]*b[i];
   const rms=Math.sqrt(e/b.length),cap=0.003;if(!nf)nf=Math.min(rms,cap);else if(rms<nf*1.5)nf=nf*.95+rms*.05;else nf=Math.min(cap,nf*1.0005);if(rms<Math.max(0.0025,nf*2.5))return -1;
   const D=sr>30000?2:1,N=Math.floor(b.length/D);if(!yd||yd.length!==N)yd=new Float32Array(N);
@@ -1001,21 +1019,48 @@ function detect0(b,sr){
   if(!ydn||ydn.length<maxT+2)ydn=new Float32Array(maxT+2);
   const d=ydn;d[0]=1;let run=0;
   for(let t=1;t<=maxT;t++){let q=0;for(let i=0;i<W;i++){const x=yd[i]-yd[i+t];q+=x*x}run+=q;d[t]=run>0?q*t/run:1}
-  let tau=-1;
-  for(let t=minT;t<=maxT;t++)if(d[t]<0.15){while(t<maxT&&d[t+1]<d[t])t++;tau=t;break}
-  if(tau<0){let mn=1,mt=-1;for(let t=minT;t<=maxT;t++)if(d[t]<mn){mn=d[t];mt=t}if(mn>0.35)return -1;tau=mt}
+  /* candidatos = vales de d; o 2º harmônico forte cria um vale raso na metade do período: exige vale quase tão fundo quanto o melhor */
+  let mn=1;for(let t=minT;t<=maxT;t++)if(d[t]<mn)mn=d[t];
+  if(mn>0.35)return -1;
+  let tau=-1,best=9;
+  for(let t=minT;t<=maxT;t++){if(d[t]>Math.max(.15,mn+.12)||(t>minT&&d[t-1]<d[t])||(t<maxT&&d[t+1]<d[t]))continue;
+    let c=d[t]+.08*Math.log2(t/minT);
+    if(last!=null){const j=Math.abs(f2c(s2/t)-last);if(j<1.5)c-=.03}
+    if(c<best){best=c;tau=t}}
+  if(tau<0)return -1;
   /* refinamento na taxa original: mínimo da diferença e interpolação parabólica */
   const c0=tau*D,M=b.length-c0-D-2,df=l=>{let q=0;for(let i=0;i<M;i++){const x=b[i]-b[i+l];q+=x*x}return q};
   let bl=c0,bv=df(c0);for(let l=Math.max(2,c0-D);l<=c0+D;l++){if(l===c0)continue;const v=df(l);if(v<bv){bv=v;bl=l}}
   const a=df(bl-1),cc=df(bl+1),den=a-2*bv+cc,sh=den>0?Math.max(-.5,Math.min(.5,0.5*(a-cc)/den)):0;
   return sr/(bl+sh);
 }
+/* Novo ataque na mesma altura (Mi–Mi): ou o som para (15 dB abaixo por 60 ms), ou uma consoante (m, l, r, d…) o abaixa e devolve depressa.
+   Mede o sinal pré-enfatizado (diferença entre amostras), onde a consoante aparece mais do que o vibrato. Passos de 10 ms, mesmo se a tela travar. */
+let AH=[],aRef=-200,aLow=0,aT=0;
+function lvl(b,end){let e=0;for(let i=end-1100;i<end;i++){const x=b[i]-b[i-1];e+=x*x}return 10*Math.log10(e/1100+1e-12)}
+function attackReset(b,now){AH=[];aLow=0;aT=now;aRef=b?lvl(b,b.length):-200}
+function attack(b,sr,now){
+  for(let k=Math.min(6,Math.floor((now-aT)/10)-1);k>=0;k--){const t=now-k*10,lv=lvl(b,b.length-Math.round(k*sr/100));aT=t;
+    AH.push([t,lv]);while(t-AH[0][0]>260)AH.shift();
+    if(lv<aRef-15){if(!aLow)aLow=t;if(t-aLow>=60)return true}else{aLow=0;aRef=Math.max(lv,aRef-.08)}
+    let lo=lv,ti=t;for(const a of AH)if(t-a[0]<=80&&a[1]<lo){lo=a[1];ti=a[0]}
+    if(lv-lo<4)continue;
+    let bf=-200;for(const a of AH)if(a[0]<ti&&ti-a[0]<=110)bf=Math.max(bf,a[1]);
+    if(bf-lo>=6)return true}
+  return false}
+return{detect,attack,attackReset,reset(all){resetPitch();if(all)nf=0}}})();
+/* nota igual à anterior: só conta depois de rearticular (livro: Dó Mi | Mi Dó) */
+let needAtk=false,atkFrom=0,outT=0;
+const sameSound=(a,b)=>{const d=Math.abs(midi(a)-midi(b));return $('anyoct').checked?d%12===0:d===0};
 const CHROMA=['Dó','Dó♯','Ré','Ré♯','Mi','Fá','Fá♯','Sol','Sol♯','Lá','Lá♯','Si'];
 function loop(){
   if(!running||$('mod').classList.contains('hide')){loopOn=false;return}
   analyser.getFloatTimeDomainData(buf);
-  const now=performance.now(),f=now<muteUntil?-1:detect(buf,ctx.sampleRate),needle=$('needle');
+  const now=performance.now(),mut=now<muteUntil,f=mut?-1:PITCH.detect(buf,ctx.sampleRate,now,rt||rm==='rhythm'?170:420);
+  if(mut)PITCH.reset();
   if(rt||rm==='rhythm'){rhythmTick(now,f);requestAnimationFrame(loop);return}
+  if(needAtk&&now>atkFrom&&(PITCH.attack(buf,ctx.sampleRate,now)||(f<0&&now-muteUntil>400))){needAtk=false;noteStart=now;PITCH.reset()}
+  if(mut&&now-noteStart>=0&&now-noteStart<520){setN(null);requestAnimationFrame(loop);return}
   if(f>0&&cur<items.length){
     lastSeen=now;
     const m=69+12*Math.log2(f/440);
@@ -1025,17 +1070,20 @@ function loop(){
     if($('anyoct').checked)cents=((cents+600)%1200+1200)%1200-600;
     else{const o=Math.round(cents/1200);if(o!==0&&Math.abs(cents-o*1200)<=Math.max(TOL*2,70))octOff=o}
     setN(octOff?null:cents);
+    if(needAtk){
+      if(Math.abs(cents)>150&&!octOff)needAtk=false;/* saiu da nota: já não é o mesmo som */
+      else{holdStart=holdAcc=0;off=0;outT=0;$('hold').style.width='0';setMsg('Mesma nota outra vez: articule de novo, cante “'+nameOf(items[cur])+'” outra vez.','var(--acc)');requestAnimationFrame(loop);return}}
     if(Math.abs(cents)<=TOL){
-      off=0;if(!holdStart){holdStart=now;holdLast=now}holdAcc+=Math.min(120,now-holdLast);holdLast=now;lastIn=now;
+      off=0;outT=0;if(!holdStart){holdStart=now;holdLast=now}holdAcc+=Math.min(120,now-holdLast);holdLast=now;lastIn=now;
       const p=Math.min(1,holdAcc/HOLD);$('hold').style.width=(p*100)+'%';
       setMsg('Afinado! Segure por '+Math.max(0,(HOLD-holdAcc)/1000).toFixed(1).replace('.',',')+' s…','var(--ok)');
       if(p>=1){
         status[cur]='ok';const hitM=midi(items[cur]);record(cur);cur++;
         holdStart=holdAcc=0;$('hold').style.width='0';noteStart=now;off=0;
-        okSound(hitM);if(cur>=items.length){draw();finish()}else{draw();setMsg('Muito bem! Próxima nota.','var(--ok)')}
+        okSound(hitM);needAtk=cur<items.length&&sameSound(items[cur-1],items[cur]);if(needAtk){atkFrom=now+220;PITCH.attackReset(buf,now)}if(cur>=items.length){draw();finish()}else{draw();setMsg(needAtk?'Muito bem! Agora a mesma nota: articule de novo.':'Muito bem! Próxima nota.','var(--ok)')}
       }
     }else if(holdStart&&now-lastIn<400){/* oscilação breve da voz: mantém a contagem */holdAcc+=Math.min(120,now-holdLast);holdLast=now}
-    else{
+    else{if(!outT)outT=now;
       /* nota curta (1,5 s): desafinou, recomeça. Nota longa: a contagem só pausa enquanto estiver desafinado */
       if(HOLD<=1500){holdStart=holdAcc=0;$('hold').style.width='0'}else if(holdStart){holdLast=now;$('hold').style.width=(Math.min(1,holdAcc/HOLD)*100)+'%'}
       if(now-noteStart>700){
@@ -1043,7 +1091,7 @@ function loop(){
         const r=rec[cur];if(!r.e&&now-off>2000){r.e=1;r.s=offSum/offCnt;r.c=1;draw()}
       }
       if(octOff){const tm=midi(items[cur])-(male?12:0),tn=CHROMA[((tm%12)+12)%12]+(Math.floor(tm/12)-1);setMsg((octOff>0?'Oitava errada: está uma oitava acima. ':'Oitava errada: está uma oitava abaixo. ')+'A nota pedida é '+tn+(male?' (para voz masculina)':'')+'.','var(--bad)')}
-      else setMsg(cents>0?'Um pouco agudo — desça a afinação.':'Um pouco grave — suba a afinação.','var(--bad)');
+      else if(now-outT>250)setMsg(cents>0?'Um pouco agudo — desça a afinação.':'Um pouco grave — suba a afinação.','var(--bad)');
     }
   }else if(holdStart&&now-lastSeen<(HOLD>1500?900:350)){/* falha breve (ou respiração curta em nota longa) */holdLast=now}
   else{off=0;holdStart=holdAcc=0;$('hold').style.width='0';$('heard').textContent='—';setN(null);if(cur<items.length)setMsg('Cante a nota destacada…')}
@@ -1305,7 +1353,10 @@ async function checkNews(){if(!DB||!DB.collection)return;try{const s=await DB.co
 $('profbtn').onclick=showProf;$('profback').onclick=()=>{$('prof').classList.add('hide');$('home').classList.remove('hide');home()};$('pplback').onclick=()=>{if(pplUnsub){pplUnsub();pplUnsub=null}$('ppl').classList.add('hide');$('home').classList.remove('hide');home()};
 $('rkbtn').onclick=showRank;
 $('rkback').onclick=()=>{if(rkUnsub){rkUnsub();rkUnsub=null}$('rank').classList.add('hide');$('home').classList.remove('hide');home()};
-function setN(c){const n=$('needle');sn+=((c==null?0:Math.max(-100,Math.min(100,c)))-sn)*(c==null?.1:.16);n.style.transform='rotate('+Math.max(-85,Math.min(85,sn/TOL*17)).toFixed(1)+'deg)';$('gauge').classList.toggle('in',c!=null&&Math.abs(c)<=TOL)}
+/* ponteiro: mola amortecida em tempo real (igual em telas de 60 e 120 Hz); falha breve da voz não o derruba; variação de até 2 cents não o move */
+let snT=0,snOk=0,snG=0;
+function setN(c){const t=performance.now(),dt=Math.min(100,t-snT);snT=t;if(c!=null){snOk=t;c=Math.max(-100,Math.min(100,c));if(Math.abs(c-snG)>2)snG=c}else if(t-snOk<350)return;else snG=0;
+  sn+=(snG-sn)*(1-Math.exp(-dt/(c==null?170:120)));$('needle').style.transform='rotate('+Math.max(-85,Math.min(85,sn/TOL*17)).toFixed(1)+'deg)';$('gauge').classList.toggle('in',c!=null&&Math.abs(c)<=TOL)}
 /* ---------- Sons de interface (estilo console) ---------- */
 function sfx(t){if(!(window.AudioContext||window.webkitAudioContext))return;ac();const n=ctx.currentTime;
   const P={tick:[[1900,0,.035,.07]],ok:[[1568,0,.05,.1],[2349,.06,.09,.1]],back:[[1175,0,.05,.09],[784,.06,.08,.09]],hov:[[880,0,.09,.008]]}[t];
@@ -1368,7 +1419,7 @@ function toneF(fr){
 function okSound(m){if(!ctx)return;const t=ctx.currentTime+.01,f=f2m(m+12),o0=ctx.createGain(),lp=ctx.createBiquadFilter(),dl=ctx.createDelay(),fb=ctx.createGain();lp.type='lowpass';lp.frequency.value=3200;o0.gain.value=.9;dl.delayTime.value=.13;fb.gain.value=.3;
  lp.connect(o0);o0.connect(ctx.destination);o0.connect(dl);dl.connect(fb);fb.connect(dl);dl.connect(ctx.destination);
  [[f,0,.16],[f*1.5,.09,.12],[f*2,.18,.07]].forEach(([fr,d,v])=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=fr;g.gain.setValueAtTime(.0001,t+d);g.gain.linearRampToValueAtTime(v,t+d+.05);g.gain.exponentialRampToValueAtTime(.0001,t+d+.7);o.connect(g).connect(lp);o.start(t+d);o.stop(t+d+.75)});
- muteUntil=performance.now()+800}
+ muteUntil=performance.now()+500}
 function chime(final,m){
   if(!ctx)return;if(PB.length){pianoF(f2m(m),.7,.55);muteUntil=performance.now()+650;return}const t0=ctx.currentTime+0.01,b=m+12;
   [f2m(b),f2m(b+7)].forEach((f,i)=>{
@@ -1927,7 +1978,7 @@ $('mic').onclick=async()=>{const set=t=>$('micst').textContent=t;
   let st;try{st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:$('ns').checked,noiseSuppression:$('ns').checked,autoGainControl:$('ns').checked,channelCount:1}})}catch(e){if(e&&(e.name==='NotAllowedError'||e.name==='SecurityError'))throw e;st=await navigator.mediaDevices.getUserMedia({audio:true})}
   if(ctx.state!=='running')await ctx.resume();
   analyser=ctx.createAnalyser();analyser.fftSize=4096;micGain=ctx.createGain();micGain.gain.value=+$('gain').value;
-  const src=ctx.createMediaStreamSource(st),hp=ctx.createBiquadFilter(),lp=ctx.createBiquadFilter();hp.type='highpass';hp.frequency.value=42;lp.type='lowpass';lp.frequency.value=1800;src.connect(hp);hp.connect(lp);lp.connect(micGain);micGain.connect(analyser);nf=0;buf=new Float32Array(analyser.fftSize);
+  const src=ctx.createMediaStreamSource(st),hp=ctx.createBiquadFilter(),lp=ctx.createBiquadFilter();hp.type='highpass';hp.frequency.value=42;lp.type='lowpass';lp.frequency.value=1800;src.connect(hp);hp.connect(lp);lp.connect(micGain);micGain.connect(analyser);PITCH.reset(true);buf=new Float32Array(analyser.fftSize);
   micStream=st;st.getTracks().forEach(t=>{t.onended=()=>{running=false;micBusy=false;$('mic').disabled=false;$('mic').textContent='Ativar microfone';set('O microfone foi interrompido. Toque para ativar de novo.')}});
   running=true;micBusy=false;micWant=true;try{localStorage.setItem('solfejo-micwant','1')}catch(e){}micTrack=st.getAudioTracks()[0];deadSince=0;ensureLoop();$('mic').disabled=true;$('mic').textContent='Microfone ativo';set('Escolha um módulo.');
  }catch(e){micBusy=false;autoFailAt=Date.now();const n=e&&e.name;set(n==='Insecure'||n==='NoAPI'?'O microfone só funciona em página segura (https). Hospede o arquivo em https; arquivo local no celular não funciona.':n==='NotAllowedError'||n==='SecurityError'?'Microfone bloqueado. Toque no cadeado ao lado do endereço, permita o microfone e tente de novo (se estiver dentro de um quadro, abra em aba própria).':n==='NotFoundError'?'Nenhum microfone encontrado.':n==='NotReadableError'?'O microfone está em uso por outro app ou aba. Feche-o e tente de novo.':'Não consegui acessar o microfone ('+(n||'erro')+'). Se estiver abrindo por dentro de outro app (WhatsApp, Instagram), abra no Chrome ou Safari.')}};

@@ -764,7 +764,7 @@ function drawK(){
     for(let m=S.a;m<S.b;m++){const M=MS[m];
       if(m>S.a){h+=bar(x,oy);if(M.ch){h+=bar(x-4,oy);const z=x+12;M.ch.forEach((j,q)=>{h+=`<use href="#gN" transform="translate(${z+q*11} ${y(j+C.sh)})" fill="${L}"/>`});h+=keySigSvg(M.sg,z+M.ch.length*11,y,C.sh);x+=M.cw*k}}
       if(M.rep1){h+=bar(x+1,oy,4)+bar(x+6,oy)+dots(x+12,oy);x+=8}
-      x+=6*k;M.el.forEach(e=>{const w=e.w*k-(M.rep1?8/M.el.length:0);e.x=x+w/2+(e.ac?4:0);e.W=w;e.oy=oy;e.s=r;
+      x+=6*k;M.el.forEach(e=>{const w=e.w*k-(M.rep1?8/M.el.length:0);e.x=x+w/2+(e.ac?4:0);e.W=w;e.oy=oy;e.s=r;e.tip=null;
         if(e.r)h+=REST(e.x,oy,e.r);else{e.y=y(e.ix);if(!e.cont){XS[e.i]=x+w/2;WS[e.i]=w;OY[e.i]=oy}all.push(e)}x+=w});x+=(M.rep2?22:6)*k;
       if(M.rep2)h+=dots(x-13,oy)}
     h+=last?bar(XE-7,oy,1.5)+bar(XE-2,oy,4.2):bar(XE,oy,1.5);
